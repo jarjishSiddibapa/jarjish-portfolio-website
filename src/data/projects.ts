@@ -64,7 +64,7 @@ export const projects: ProjectEntry[] = [
       'Headcount reconciled from ZingHR and Truein against plant production volume to enforce staffing norms',
     ],
     stack: ['Python', 'Flask', 'SQLAlchemy', 'MySQL', 'REST APIs', 'pytest'],
-    impact: 'One audited route from hiring request to attendance registration, backed by 362 automated tests.',
+    impact: 'One audited route from hiring request to attendance registration, backed by 830+ automated tests.',
     image: 'images/projects/onboarding-portal.webp',
     imageAlt: 'Employee Onboarding Portal request list with approval stages, shown with demo data',
     featured: true,

@@ -17,7 +17,7 @@ const HeroScene = lazy(() =>
 const proof = [
   { value: '12', label: 'apps built and shipped for RDC teams' },
   { value: '140+', label: 'concrete plants covered' },
-  { value: '362', label: 'automated tests in one app alone' },
+  { value: '830+', label: 'automated tests in one app alone' },
   { value: '~80%', label: 'less manual document handling' },
 ]
 
