@@ -10,6 +10,43 @@ import { cn } from '@/utils/cn'
 
 type Category = (typeof projectCategories)[number]
 
+/** A screenshot in a small browser frame; it zooms slowly when the card is hovered. */
+function Shot({ src, alt, href }: { src: string; alt: string; href?: string }) {
+  const frame = (
+    <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-lg shadow-black/10">
+      <div className="flex items-center gap-1.5 border-b border-border bg-ink/[0.04] px-3 py-2" aria-hidden="true">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+        <span className="ml-3 truncate rounded-md bg-ink/[0.05] px-2.5 py-0.5 text-[10px] text-ink-dim">demo data</span>
+      </div>
+      <div className="aspect-[16/10] overflow-hidden">
+        <img
+          src={`${import.meta.env.BASE_URL}${src}`}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover/shot:scale-[1.04]"
+        />
+      </div>
+    </div>
+  )
+  return href ? (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      tabIndex={-1}
+      aria-hidden="true"
+      className="group/shot block"
+    >
+      {frame}
+    </a>
+  ) : (
+    <div className="group/shot">{frame}</div>
+  )
+}
+
 export function Projects() {
   const [filter, setFilter] = useState<Category>('All')
 
@@ -22,8 +59,8 @@ export function Projects() {
     <section id="projects" className="relative py-28 sm:py-36">
       <Container>
         <SectionHeading
-          title="Data work with a business purpose"
-          description="Professional reporting, reconciliation and web applications first, followed by machine learning and practice projects."
+          title="Software that teams use every day"
+          description="Role-based web applications first, then automation tools, then machine learning and practice projects. Screenshots use fictional demo data."
         />
 
         <div className="mt-10 flex flex-wrap gap-2">
@@ -48,7 +85,7 @@ export function Projects() {
 
         <motion.div id="project-grid" layout className="mt-10 grid gap-6 md:grid-cols-2">
           <AnimatePresence mode="popLayout">
-            {filtered.map((project) => (
+            {filtered.map((project, index) => (
               <motion.div
                 key={project.id}
                 layout
@@ -59,6 +96,13 @@ export function Projects() {
                 className={cn('min-w-0', project.featured && 'md:col-span-2')}
               >
                 <TiltCard className="glass h-full rounded-2xl p-7 sm:p-8">
+                  {project.image && !project.featured && (
+                    <div className="mb-6">
+                      <Shot src={project.image} alt={project.imageAlt ?? project.title} href={project.links?.[0]?.href} />
+                    </div>
+                  )}
+                  <div className={cn(project.image && project.featured && 'grid gap-8 lg:grid-cols-2 lg:items-center')}>
+                  <div className={cn('min-w-0', project.image && project.featured && index % 2 === 1 && 'lg:order-2')}>
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-ink/[0.035] px-3 py-1 text-xs font-medium text-accent-3">
                       {project.featured && <Sparkles className="h-3 w-3" />}
@@ -113,6 +157,13 @@ export function Projects() {
 
                   <div className="mt-6 border-t border-border pt-5 text-sm font-medium text-accent-3">
                     <span className="font-semibold">Impact. </span>{project.impact}
+                  </div>
+                  </div>
+                  {project.image && project.featured && (
+                    <div className={cn('min-w-0', index % 2 === 1 && 'lg:order-1')}>
+                      <Shot src={project.image} alt={project.imageAlt ?? project.title} href={project.links?.[0]?.href} />
+                    </div>
+                  )}
                   </div>
                 </TiltCard>
               </motion.div>

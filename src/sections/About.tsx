@@ -19,8 +19,8 @@ export function About() {
     <section id="about" className="relative py-28 sm:py-36">
       <Container>
         <SectionHeading
-          title="Accurate data. Useful reports. Less manual work."
-          description="An early-career data analyst and software developer, working with enterprise data and the teams who depend on it."
+          title="Business problems in. Working software out."
+          description="A Python and full-stack developer who builds the internal applications that finance, sales and operations teams run on, connected to the ERP and systems they already use."
         />
 
         <RevealGroup className="mt-12 grid gap-4 sm:grid-cols-3">

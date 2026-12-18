@@ -10,8 +10,8 @@ export function Skills() {
     <section id="skills" className="relative py-28 sm:py-36">
       <Container>
         <SectionHeading
-          title="Tools for analysis, reporting and reliable data"
-          description="SQL, Excel and Python at the core, supported by enterprise platforms and data engineering practice."
+          title="A full-stack toolkit on strong data foundations"
+          description="Python, FastAPI, React and Node.js for the application, SQL, PL/SQL and Oracle EBS for the data underneath, and pytest to keep it working."
         />
 
         <div className="mt-16 grid gap-6 md:grid-cols-2">

@@ -49,6 +49,9 @@ export interface ProjectEntry {
   stack: string[]
   impact: string
   links?: { label: string; href: string }[]
+  /** Path under public/, shown as a screenshot taken from fictional demo data. */
+  image?: string
+  imageAlt?: string
   featured?: boolean
   githubFeatured?: boolean
 }

@@ -73,7 +73,7 @@ ${email}`)
       <Container>
         <SectionHeading
           align="center"
-          title="Let's talk data"
+          title="Have a system that needs software?"
           description="Open to Python, backend and full-stack developer roles: remote, hybrid or on-site across Thane, Navi Mumbai and Mumbai."
           className="mx-auto"
         />

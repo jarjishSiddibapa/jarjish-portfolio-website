@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Mail } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa6'
 import { profile, socials } from '@/data/profile'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
@@ -13,6 +13,13 @@ import { getLenis } from '@/hooks/useLenis'
 const HeroScene = lazy(() =>
   import('@/components/three/HeroScene').then((m) => ({ default: m.HeroScene })),
 )
+
+const proof = [
+  { value: '12', label: 'apps built and shipped for RDC teams' },
+  { value: '140+', label: 'concrete plants covered' },
+  { value: '362', label: 'automated tests in one app alone' },
+  { value: '~80%', label: 'less manual document handling' },
+]
 
 export function Hero() {
   const reducedMotion = useReducedMotion()
@@ -48,9 +55,15 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="mb-5 text-sm text-ink-dim"
+            className="mb-6"
           >
-            {profile.availability}. {profile.openTo}.
+            <span className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-border bg-surface/90 px-4 py-2 text-sm text-ink-dim shadow-sm backdrop-blur">
+              <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+                {!reducedMotion && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/60" />}
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+              </span>
+              <span><span className="font-semibold text-ink">Available now.</span> {profile.availability}. {profile.openTo}.</span>
+            </span>
           </motion.div>
 
           <motion.h1
@@ -122,8 +135,30 @@ export function Hero() {
                   <FaLinkedin className="h-5 w-5" />
                 </MagneticButton>
               )}
+              <MagneticButton
+                href={`mailto:${profile.email}?subject=${encodeURIComponent('Role enquiry for Jarjish Siddibapa')}`}
+                aria-label={`Email ${profile.email}`}
+                className="grid h-12 w-12 place-items-center rounded-full bg-surface text-ink-dim transition hover:text-ink"
+              >
+                <Mail className="h-5 w-5" />
+              </MagneticButton>
             </div>
           </motion.div>
+
+          <motion.ul
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+            aria-label="At a glance"
+            className="mt-12 grid max-w-2xl grid-cols-2 gap-x-8 gap-y-5 border-t border-border pt-6 sm:grid-cols-4"
+          >
+            {proof.map((item) => (
+              <li key={item.label}>
+                <div className="font-display text-2xl font-semibold text-ink">{item.value}</div>
+                <div className="mt-0.5 text-xs leading-snug text-ink-dim">{item.label}</div>
+              </li>
+            ))}
+          </motion.ul>
         </div>
       </Container>
 
