@@ -16,6 +16,7 @@
   --color-ink-faint: #5d6a7e;
 
   --color-accent: #1558d6;
+  --color-on-accent: #ffffff;
   --color-accent-2: #0e7490;
   --color-accent-3: #0e7490;
   --color-warm: #c2760c;
@@ -78,6 +79,7 @@
   --color-ink-faint: #8089a0;
 
   --color-accent: #6aa5ff;
+  --color-on-accent: #05060a;
   --color-accent-2: #22d3ee;
   --color-accent-3: #22d3ee;
   --color-warm: #f0b429;
@@ -170,6 +172,23 @@
   [data-theme="dark"] .noise {
     opacity: 0.05;
     mix-blend-mode: overlay;
+  }
+}
+
+/* Touch devices skip Lenis, so anchor links glide natively there. */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+details[open] > .details-body {
+  animation: details-in 0.25s ease-out;
+}
+@keyframes details-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
   }
 }
 

@@ -78,3 +78,13 @@ test('production HTML ships a content security policy that allows no remote scri
   assert.match(csp, /object-src 'none'/)
   assert.match(csp, /base-uri 'self'/)
 })
+
+test('production HTML shows the introduction before JavaScript runs', async () => {
+  const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8')
+  const root = html.slice(html.indexOf('<div id="root">'), html.indexOf('<noscript>', html.indexOf('<div id="root">')))
+  assert.equal((root.match(/<h1/g) ?? []).length, 1)
+  assert.match(root, /Jarjish Siddibapa/)
+  assert.ok(root.includes('href="/jarjish-portfolio-website/resume/Jarjish-Siddibapa-Resume.pdf"'))
+  assert.ok(root.includes('href="#projects"'))
+  assert.doesNotMatch(root, /opacity:0/)
+})

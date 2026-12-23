@@ -1,54 +1,32 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
+import { motion, useScroll, useSpring } from 'framer-motion'
 import { ArrowUpRight, Building2, FolderGit2 } from 'lucide-react'
 import { experience } from '@/data/experience'
 import { Container } from '@/components/ui/Container'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Reveal } from '@/components/ui/Reveal'
-import { gsap } from '@/utils/gsap'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
 
 export function Experience() {
   const timelineRef = useRef<HTMLDivElement>(null)
-  const lineRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    if (!timelineRef.current || !lineRef.current) return
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        lineRef.current,
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          transformOrigin: 'top',
-          ease: 'none',
-          scrollTrigger: {
-            trigger: timelineRef.current,
-            start: 'top 70%',
-            end: 'bottom 60%',
-            scrub: 0.6,
-          },
-        },
-      )
-    }, timelineRef)
-
-    return () => {
-      ctx.revert()
-    }
-  }, [])
+  const reducedMotion = useReducedMotion()
+  // The line draws itself as the reader scrolls past the roles.
+  const { scrollYProgress } = useScroll({ target: timelineRef, offset: ['start 70%', 'end 60%'] })
+  const lineScale = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
   return (
     <section id="experience" className="relative py-28 sm:py-36">
       <Container>
         <SectionHeading
           title="Where I've built this"
-          description="Operational reporting, finance reconciliation and data quality, with automation built around business needs."
+          description="Business applications, ERP integrations and finance automation, built with and for the teams that use them."
         />
 
         <div ref={timelineRef} className="relative mt-16 pl-10 sm:pl-14">
           <div className="absolute top-1 bottom-1 left-3.5 w-px bg-border sm:left-5" />
-          <div
-            ref={lineRef}
-            className="absolute top-1 bottom-1 left-3.5 w-px motion-safe:scale-y-0 bg-accent/40 sm:left-5"
+          <motion.div
+            style={{ scaleY: reducedMotion ? 1 : lineScale, originY: 0 }}
+            className="absolute top-1 bottom-1 left-3.5 w-px bg-accent/40 sm:left-5"
           />
 
           <div className="flex flex-col gap-14">

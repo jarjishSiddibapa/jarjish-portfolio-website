@@ -16,12 +16,13 @@ const NAV_LINKS = [
   { id: 'github', label: 'GitHub' },
   { id: 'contact', label: 'Contact' },
 ]
+const NAV_IDS = NAV_LINKS.map((link) => link.id)
 
 export function Navbar() {
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const active = useActiveSection(NAV_LINKS.map((link) => link.id))
+  const active = useActiveSection(NAV_IDS)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -72,7 +73,7 @@ export function Navbar() {
             aria-label={`${profile.initials} ${profile.name}: back to introduction`}
             className="font-display flex items-center gap-2 text-lg font-semibold tracking-tight"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-sm font-bold text-white">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-sm font-bold text-on-accent">
               {profile.initials}
             </span>
             <span className="hidden sm:inline">{profile.name}</span>
@@ -105,7 +106,7 @@ export function Navbar() {
             <MagneticButton
               href={profile.resumeHref}
               download
-              className="hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-bg transition hover:opacity-85 sm:inline-flex"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-bg transition hover:opacity-85"
             >
               Resume <ArrowUpRight className="h-3.5 w-3.5" />
             </MagneticButton>

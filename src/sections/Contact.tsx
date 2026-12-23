@@ -194,7 +194,7 @@ ${email}`)
                 <MagneticButton
                   type="submit"
                   disabled={status === 'sending'}
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-on-accent disabled:opacity-60"
                 >
                   {status === 'sending' ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -205,7 +205,7 @@ ${email}`)
                 </MagneticButton>
 
                 {status === 'success' && (
-                  <span role="status" className="flex items-center gap-1.5 text-sm text-emerald-600 dark:text-emerald-400">
+                  <span role="status" className="flex items-center gap-1.5 text-sm text-emerald-700 dark:text-emerald-400">
                     <CheckCircle2 className="h-4 w-4" /> Message sent, thank you!
                   </span>
                 )}

@@ -1,16 +1,18 @@
 # Jarjish Siddibapa — Portfolio
 
-A premium, animated portfolio built with React, TypeScript, Vite, Tailwind CSS v4, Framer Motion, GSAP, and React Three Fiber — 100% static, deployable to GitHub Pages.
+A premium, animated portfolio built with React, TypeScript, Vite, Tailwind CSS v4, Framer Motion, and React Three Fiber — 100% static, deployable to GitHub Pages.
 
 ## Stack
 
 - **React 19 + TypeScript + Vite** — build tooling
 - **Tailwind CSS v4** — styling (CSS-based theme in `src/index.css`)
-- **Framer Motion + GSAP/ScrollTrigger** — animation
+- **Framer Motion** — animation
 - **Lenis** — smooth scrolling
 - **React Three Fiber + Drei + Three.js** — 3D hero scene
 - **EmailJS** — contact form (no backend required)
 - **react-helmet-async** — SEO meta tags
+
+The build also pre-renders the introduction into `index.html` (`scripts/prerender.mjs`), so it shows before the JavaScript arrives. Design rules are in [DESIGN.md](DESIGN.md).
 
 Everything compiles to static HTML/CSS/JS — no server, no API routes, no database — so it works out of the box on GitHub Pages.
 
@@ -33,7 +35,7 @@ src/
   data/         All editable content (profile, skills, experience, projects, education)
   hooks/        Custom hooks (smooth scroll, typewriter, GitHub stats, etc.)
   types/        Shared TypeScript types
-  utils/        Small helpers (cn, gsap setup, icon/language maps)
+  utils/        Small helpers (cn, icon/language maps)
 ```
 
 ## Customizing content

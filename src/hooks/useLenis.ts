@@ -12,12 +12,14 @@ export function useLenis() {
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches
-    if (prefersReducedMotion) return
+    // Touch scrolling is already smooth; skip the permanent animation-frame loop there.
+    if (prefersReducedMotion || !window.matchMedia('(pointer: fine)').matches) return
 
     const lenis = new Lenis({
       duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
+      anchors: true,
     })
     lenisInstance = lenis
 
