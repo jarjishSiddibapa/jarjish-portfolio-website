@@ -1,7 +1,7 @@
 export const seo = {
-  title: 'Jarjish Siddibapa | Python & Full-Stack Developer',
-  description: 'Python and Full-Stack Developer in Thane / Mumbai: FastAPI, Flask, React, Node.js, SQL and PL/SQL, building ERP-integrated business web applications with Oracle EBS and ManageEngine.',
+  title: 'Jarjish Siddibapa | Software Developer',
+  description: 'Software Developer in Thane / Mumbai: Python, SQL, PL/SQL, Java, FastAPI, Flask, React and Node.js, building business web applications integrated with Oracle EBS and ManageEngine.',
   siteUrl: 'https://jarjishsiddibapa.github.io/jarjish-portfolio-website/',
   imagePath: 'og-image.png',
-  imageAlt: 'Jarjish Siddibapa, Python and Full-Stack Developer: FastAPI, React, Node.js and SQL',
+  imageAlt: 'Jarjish Siddibapa, Software Developer: Python, SQL, React, Node.js and Oracle EBS',
 }

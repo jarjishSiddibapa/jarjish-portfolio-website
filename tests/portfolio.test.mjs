@@ -12,7 +12,7 @@ async function loadData(name) {
 test('featured projects lead with professional analytics and web applications and isolate practice', async () => {
   const { projects, projectCategories, pinnedRepoSlugs } = await loadData('projects')
   assert.equal(new Set(projects.map(p => p.id)).size, projects.length)
-  assert.deepEqual(projects.filter(p => p.featured).map(p => p.id), ['manageengine-analytics', 'ultrafine-sales-orders', 'pdc-manager', 'onboarding-portal', 'accounts-suite', 'daily-volume-tracker'])
+  assert.deepEqual(projects.filter(p => p.featured).map(p => p.id), ['vendor-portal-rebuild', 'accounts-suite', 'onboarding-portal', 'ultrafine-sales-orders', 'lung-disease-classification', 'daily-volume-tracker'])
   for (const project of projects) {
     assert.ok(projectCategories.includes(project.category))
     if (project.featured) {
@@ -21,12 +21,12 @@ test('featured projects lead with professional analytics and web applications an
     }
   }
   assert.deepEqual(pinnedRepoSlugs, [
-    'rdc-manageengine-analytics',
-    'rdc-ultrafine-tally-so-integration',
-    'rdc-pdc-project',
-    'rdc_onboarding',
     'rdc-accounts-suite',
+    'rdc_onboarding',
+    'rdc-ultrafine-tally-so-integration',
     'rdc-daily-volume-tracker',
+    'rdc-manageengine-analytics',
+    'rdc-pdc-project',
     'rdc-erp-meeting-tracker',
     'rdc-so-ageing-data-push',
     'rdc-payment-reminder-v2',
@@ -39,11 +39,11 @@ test('featured projects lead with professional analytics and web applications an
 
 test('skill groups contain unique named competencies without proficiency scores', async () => {
   const { skillCategories } = await loadData('skills')
-  assert.equal(skillCategories.length, 6)
+  assert.equal(skillCategories.length, 4)
   for (const category of skillCategories) {
     assert.equal(new Set(category.skills).size, category.skills.length)
     assert.ok(category.skills.every(skill => typeof skill === 'string' && skill.length > 0))
-    assert.doesNotMatch(category.skills.join(' '), /Power BI|AI-Assisted|Claude|Gemini|Codex|\d+%/)
+    assert.doesNotMatch(category.skills.join(' '), /Power BI|AI-Assisted|\d+%/)
   }
 })
 

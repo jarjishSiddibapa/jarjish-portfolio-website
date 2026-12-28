@@ -40,11 +40,11 @@ function App() {
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <Hero />
-        <Projects />
         <Experience />
+        <Education />
+        <Projects />
         <Skills />
         <About />
-        <Education />
         <GithubStats />
         <Interests />
         <Contact />

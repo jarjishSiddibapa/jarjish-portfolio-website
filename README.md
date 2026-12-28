@@ -111,7 +111,7 @@ Try the Konami code (`↑ ↑ ↓ ↓ ← → ← → b a`) anywhere on the site
 
 ## Career positioning
 
-The permanent headline is **Data Analyst & Software Developer**, supported by SQL/PLSQL, Advanced Excel, Python, React/Node.js and Oracle EBS. The default project filter features Daily Volume Tracker, Accounts Suite, ManageEngine Analytics, SO Ageing and finance reporting/communication automation. Databricks/PySpark is listed as learning work only. Other projects remain available through filters.
+The headline is **Software Developer**. The page follows the resume: Experience, Education, Projects, then Skills. Featured projects are the Vendor Portal Rebuild, Accounts Suite, Onboarding Portal, Ultrafine Sales Orders, Lung Disease Classification and the Daily Volume Tracker; Databricks/PySpark is listed as learning.
 
 The public resume is the supplied ATS Data Analyst PDF (updated September 5, 2026), copied byte-for-byte to the existing public path. A local source copy named `Jarjish Siddibapa Resume.pdf` is ignored to avoid publishing a duplicate.
 

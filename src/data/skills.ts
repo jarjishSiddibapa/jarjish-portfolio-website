@@ -2,33 +2,23 @@ import type { SkillCategory } from '@/types'
 
 export const skillCategories: SkillCategory[] = [
   {
-    id: 'webdev', title: 'Web Development', icon: 'Globe',
-    description: 'Full-stack internal applications, from database and API to a working interface.',
-    skills: ['FastAPI', 'Flask', 'SQLAlchemy', 'Alembic', 'React', 'JavaScript', 'TypeScript', 'Node.js', 'Express', 'REST API design', 'HTML & CSS', 'Tailwind CSS', 'Ant Design', 'Recharts / Chart.js', 'Role-based access (JWT)', 'OAuth 2.0', 'Scheduled sync jobs', 'Audit trails'],
+    id: 'languages', title: 'Languages', icon: 'Code2',
+    description: 'What I write applications, queries and automation in.',
+    skills: ['Python', 'SQL', 'PL/SQL', 'Java', 'C#'],
   },
   {
-    id: 'python', title: 'Python & Automation', icon: 'Code2',
-    description: 'Automate reports, documents and data checks, from scripts to desktop tools.',
-    skills: ['Python', 'pandas', 'NumPy', 'Excel automation', 'OCR & PDF processing', 'Data cleansing', 'Data transformation', 'REST API processing', 'Automated reporting', 'Matplotlib', 'Seaborn'],
+    id: 'frameworks', title: 'Frameworks', icon: 'Globe',
+    description: 'Used to build the web applications shown above.',
+    skills: ['FastAPI', 'Flask', 'React', 'Node.js', 'Express', 'SQLAlchemy', 'Alembic', 'Spring Boot', 'TensorFlow'],
   },
   {
-    id: 'sql', title: 'SQL & Analytics', icon: 'BarChart3',
-    description: 'Query, reconcile and explain operational and financial data.',
-    skills: ['Advanced SQL', 'PL/SQL', 'Complex joins', 'CTEs', 'Subqueries', 'Window functions', 'Aggregations', 'Stored procedures', 'Query optimization', 'Data reconciliation', 'Data validation', 'Data quality', 'Reporting', 'Anomaly / exception analysis'],
+    id: 'data', title: 'Data & Integration', icon: 'Database',
+    description: 'The systems and data the applications work with.',
+    skills: ['Oracle EBS R12', 'MySQL', 'PostgreSQL', 'ManageEngine API', 'REST APIs', 'pandas', 'OCR'],
   },
   {
-    id: 'platforms', title: 'Databases & Platforms', icon: 'Database',
-    description: 'Enterprise data systems and tools used to investigate and validate results.',
-    skills: ['Oracle EBS R12.2.10', 'Oracle SQL / PL/SQL', 'MySQL', 'PostgreSQL', 'ManageEngine ServiceDesk Plus API', 'Databricks notebooks', 'Jupyter Notebook', 'Git & GitHub Actions', 'Postman', 'pytest'],
-  },
-  {
-    id: 'excel', title: 'Advanced Excel', icon: 'Table2',
-    description: 'Summarise, look up, reconcile and report on data in the spreadsheets stakeholders already use.',
-    skills: ['Excel', 'SUMIFS / COUNTIFS / AVERAGEIFS', 'Aggregate functions', 'XLOOKUP / VLOOKUP / INDEX-MATCH', 'Pivot tables', 'Data cleaning', 'Excel reconciliation', 'Variance reporting', 'Formatted Excel reports', 'Excel report automation'],
-  },
-  {
-    id: 'engineering', title: 'Data Engineering', icon: 'Plug',
-    description: 'Supporting depth through hands-on Databricks and PySpark practice.',
-    skills: ['Databricks', 'PySpark', 'Spark SQL', 'Delta Lake', 'ETL / ELT', 'Data pipelines', 'Incremental loads', 'MERGE / upserts', 'Deduplication', 'Partitioning', 'Batch processing'],
+    id: 'tools', title: 'Developer Tools', icon: 'Plug',
+    description: 'How I build, test and ship, and what I am learning next.',
+    skills: ['Git', 'GitHub Actions', 'pytest', 'Postman', 'Claude Code', 'Codex', 'Antigravity', 'Learning: Databricks', 'Learning: PySpark'],
   },
 ]

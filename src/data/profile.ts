@@ -5,8 +5,8 @@ const resumeHref = `${import.meta.env.BASE_URL}resume/Jarjish-Siddibapa-Resume.p
 export const profile = {
   name: 'Jarjish Siddibapa',
   initials: 'JS',
-  primaryRole: 'Python & Full-Stack Developer',
-  role: 'Python & Full-Stack Developer | FastAPI & Flask | React & Node.js | SQL & Oracle ERP',
+  primaryRole: 'Software Developer',
+  role: 'Software Developer',
   roles: [
     'Python & FastAPI',
     'React & Node.js',
@@ -20,14 +20,14 @@ export const profile = {
   bio: [
     "I'm a Software Developer (Graduate Engineer Trainee) at RDC Concrete in Thane. Since October 2025 I've built the internal web applications that finance, sales and operations teams use every day: Flask, FastAPI and Node/Express back ends with React front ends on MySQL, with role-based access, audit trails, scheduled ERP and ManageEngine syncs, Excel reporting and automated backups.",
     'They sit on top of strong data foundations: SQL, PL/SQL and Oracle EBS for reconciliation and data quality across 140+ concrete plants. Accounts Payables reporting replaces about an hour of daily manual work, validated Balance Confirmation and Payment Reminder workflows turn a 2 to 3 day process into minutes, and Python/OCR document processing has reduced manual handling by approximately 80%.',
-    'I write tests and document what I build, and the code and screenshots are on my GitHub. I also use AI coding assistants in my workflow and can explain and maintain everything I ship.',
+    'I write tests and document what I build, and the code and screenshots are on my GitHub. I use AI coding tools, including Claude Code, Codex and Antigravity, in my workflow.',
   ],
   location: 'Thane, Maharashtra, India',
   openTo: 'Remote, hybrid & on-site across Thane, Navi Mumbai & Mumbai',
   email: 'jarjishsiddibapa@gmail.com',
   phone: '+91 7249550565',
   resumeHref,
-  availability: 'Open to Python, backend and full-stack developer roles',
+  availability: 'Open to software developer, Python and full-stack roles',
 }
 
 export const socials: SocialLink[] = [
@@ -54,5 +54,5 @@ export const aboutPillars = [
 ]
 
 export const skillMarquee = [
-  'Python', 'FastAPI', 'Flask', 'React', 'Node.js', 'Express', 'REST APIs', 'MySQL', 'SQL', 'PL/SQL', 'Oracle EBS', 'SQLAlchemy', 'pytest', 'pandas', 'Advanced Excel', 'Reconciliation',
+  'Python', 'SQL', 'PL/SQL', 'Java', 'C#', 'FastAPI', 'Flask', 'React', 'Node.js', 'Express', 'Spring Boot', 'MySQL', 'PostgreSQL', 'Oracle EBS', 'REST APIs', 'pytest',
 ]

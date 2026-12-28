@@ -9,8 +9,8 @@ import { MagneticButton } from '@/components/ui/MagneticButton'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 
 const NAV_LINKS = [
-  { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
   { id: 'about', label: 'About' },
   { id: 'github', label: 'GitHub' },
